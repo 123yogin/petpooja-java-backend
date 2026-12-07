@@ -133,28 +133,28 @@ public class SeedDataService implements ApplicationListener<ApplicationReadyEven
                     user = User.builder()
                         .email("admin@restaurant.com")
                         .username("Admin")
-                        .password(passwordEncoder.encode("admin123"))
+                        .password(passwordEncoder.encode(demoPassword()))
                         .role("ADMIN")
                         .build();
                 } else if (email.equals("manager@restaurant.com")) {
                     user = User.builder()
                         .email("manager@restaurant.com")
                         .username("Manager")
-                        .password(passwordEncoder.encode("manager123"))
+                        .password(passwordEncoder.encode(demoPassword()))
                         .role("MANAGER")
                         .build();
                 } else if (email.equals("cashier@restaurant.com")) {
                     user = User.builder()
                         .email("cashier@restaurant.com")
                         .username("Cashier")
-                        .password(passwordEncoder.encode("cashier123"))
+                        .password(passwordEncoder.encode(demoPassword()))
                         .role("CASHIER")
                         .build();
                 } else if (email.equals("kitchen@restaurant.com")) {
                     user = User.builder()
                         .email("kitchen@restaurant.com")
                         .username("Kitchen Staff")
-                        .password(passwordEncoder.encode("kitchen123"))
+                        .password(passwordEncoder.encode(demoPassword()))
                         .role("KITCHEN")
                         .build();
                 }
@@ -839,6 +839,15 @@ public class SeedDataService implements ApplicationListener<ApplicationReadyEven
         } else {
             logger.info("   ⏭️  Modifiers already exist");
         }
+    }
+
+    /**
+     * Password for the seeded demo users. Set DEMO_USER_PASSWORD in the environment;
+     * if it is not set, a random one is generated (so no fixed password lives in the code).
+     */
+    private static String demoPassword() {
+        String p = System.getenv("DEMO_USER_PASSWORD");
+        return (p == null || p.isBlank()) ? java.util.UUID.randomUUID().toString() : p;
     }
 }
 

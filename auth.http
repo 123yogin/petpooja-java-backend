@@ -1,3 +1,6 @@
+# Set your own local test password here (never commit a real one)
+@password = CHANGE_ME
+
 ### 1️⃣ Register
 POST http://localhost:8080/api/auth/register
 Content-Type: application/json
@@ -5,7 +8,7 @@ Content-Type: application/json
 {
   "username": "AdminUser",
   "email": "admin@test.com",
-  "password": "1234",
+  "password": "{{password}}",
   "role": "ADMIN"
 }
 
@@ -15,7 +18,7 @@ Content-Type: application/json
 
 {
   "email": "admin@test.com",
-  "password": "1234"
+  "password": "{{password}}"
 }
 
 ### 3️⃣ Register another user (MANAGER)
@@ -25,7 +28,7 @@ Content-Type: application/json
 {
   "username": "ManagerUser",
   "email": "manager@test.com",
-  "password": "1234",
+  "password": "{{password}}",
   "role": "MANAGER"
 }
 
@@ -35,7 +38,7 @@ Content-Type: application/json
 
 {
   "email": "manager@test.com",
-  "password": "1234"
+  "password": "{{password}}"
 }
 
 ### 5️⃣ Register CASHIER user
@@ -45,7 +48,7 @@ Content-Type: application/json
 {
   "username": "CashierUser",
   "email": "cashier@test.com",
-  "password": "1234",
+  "password": "{{password}}",
   "role": "CASHIER"
 }
 
@@ -55,7 +58,7 @@ Content-Type: application/json
 
 {
   "email": "cashier@test.com",
-  "password": "1234"
+  "password": "{{password}}"
 }
 
 ### 7️⃣ Test invalid credentials
@@ -64,7 +67,7 @@ Content-Type: application/json
 
 {
   "email": "admin@test.com",
-  "password": "wrongpassword"
+  "password": "{{password}}"
 }
 
 ### 8️⃣ Test duplicate email registration
@@ -74,7 +77,7 @@ Content-Type: application/json
 {
   "username": "AnotherUser",
   "email": "admin@test.com",
-  "password": "1234",
+  "password": "{{password}}",
   "role": "ADMIN"
 }
 
